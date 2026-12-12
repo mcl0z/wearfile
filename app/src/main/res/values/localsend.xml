@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="transfer_hub_title">LAN Transfer</string>
+    <string name="transfer_web_title">Web Transfer</string>
+    <string name="transfer_hub_note">Transfer files over the same Wi-Fi network.</string>
+
+    <string name="ls_title">LocalSend</string>
+    <string name="ls_switch">Receive Service</string>
+    <string name="ls_off_sub">Make this device discoverable</string>
+    <string name="ls_failed">Failed to start, check port or storage permission</string>
+    <string name="ls_device_card">Visible on LAN</string>
+    <string name="ls_save_dir">Saved to Download/LocalSend</string>
+
+    <string name="ls_pending_send">Ready to send (%d)</string>
+    <string name="ls_pending_hint">Tap a device below to send</string>
+    <string name="ls_pending_clear">Clear Queue</string>
+
+    <string name="ls_peers_header">Nearby Devices</string>
+    <string name="ls_peers_empty">No devices found yet</string>
+    <string name="ls_peers_refresh">Refresh</string>
+    <string name="ls_peer_manual">Add by IP</string>
+    <string name="ls_peer_manual_hint">192.168.1.10 or IP:53317</string>
+    <string name="ls_peer_found">Found: %s</string>
+    <string name="ls_peer_not_found">Could not reach device</string>
+
+    <string name="ls_send_via">Send via LocalSend</string>
+    <string name="ls_send_text_title">Send text to %s</string>
+    <string name="ls_send_text_hint">Enter text or link to send</string>
+    <string name="ls_send_pin_title">Enter Receiver PIN</string>
+    <string name="ls_send_ok">Sent successfully</string>
+    <string name="ls_send_rejected">Rejected by receiver</string>
+    <string name="ls_send_busy">Receiver is busy</string>
+    <string name="ls_send_cancelled">Transfer cancelled</string>
+    <string name="ls_send_failed">Send failed: %s</string>
+
+    <string name="ls_settings_header">Settings</string>
+    <string name="ls_alias">Device Alias</string>
+    <string name="ls_quick_save">Quick Save</string>
+    <string name="ls_quick_save_sub">Auto-accept incoming files</string>
+    <string name="ls_pin">Receive PIN</string>
+    <string name="ls_pin_none">None</string>
+    <string name="ls_pin_hint">Leave empty for no PIN</string>
+    <string name="ls_https">Encryption (HTTPS)</string>
+    <string name="ls_https_sub">Disable for HTTP-only peers</string>
+    <string name="ls_port">Port</string>
+
+    <string name="ls_incoming_title">%s wants to send</string>
+    <string name="ls_incoming_desc">%1$d item(s) · %2$s\n%3$s</string>
+    <string name="ls_incoming_text_desc">Text message:\n%s</string>
+    <string name="ls_accept">Accept</string>
+    <string name="ls_reject">Reject</string>
+
+    <string name="ls_text_received_title">Text from %s</string>
+    <string name="ls_text_copied">Copied to clipboard</string>
+
+    <string name="ls_waiting_accept">Waiting…</string>
+    <string name="ls_done_short">Done</string>
+    <string name="ls_failed_short">Failed</string>
+    <string name="ls_cancelled_short">Cancelled</string>
+    <string name="ls_cancel_title">Cancel active transfer?</string>
+    <string name="ls_cancel_confirm">Stop</string>
+</resources>

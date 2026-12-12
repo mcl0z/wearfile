@@ -1,0 +1,16 @@
+*.iml
+.gradle/
+.kotlin/
+.gocode/
+build/
+/local.properties
+keystore.properties
+*.keystore
+*.jks
+.DS_Store
+._*
+__pycache__/
+*.pyc
+/captures
+.externalNativeBuild
+.cxx

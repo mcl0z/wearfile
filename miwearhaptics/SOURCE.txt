@@ -1,0 +1,1 @@
+Upstream: https://github.com/Star-ZER0/miwearhaptics (runtime library only, lib/)  License: LGPL-3.0

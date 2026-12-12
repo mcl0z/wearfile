@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cloud_title">Cloud drives</string>
+    <string name="quark_title">Quark Drive</string>
+    <string name="quark_experimental">Experimental · unofficial API</string>
+    <string name="quark_privacy">Experimental, unofficial integration. Scan with Quark on your phone. Login cookies are encrypted on this watch; only Quark receives them. APIs may change, and account limits or verification still apply.</string>
+    <string name="quark_scan">Scan with Quark on your phone and approve sign-in.</string>
+    <string name="quark_error">Connection or verification failed. Check your network and try again. QR polling retries automatically; additional account verification must be completed in Quark.</string>
+    <string name="quark_download">Downloading…</string>
+    <string name="quark_download_confirm">Save to Downloads? This uses watch network traffic. Quark membership and download limits still apply. A notification shows progress; you can cancel here.</string>
+    <string name="quark_download_done">Quark file saved to Downloads</string>
+    <string name="quark_download_failed">Quark download failed. Check login, storage permissions, space and account limits.</string>
+    <string name="quark_download_cancelled">Quark downloads cancelled</string>
+    <string name="quark_cancel_download">Cancel Quark downloads</string>
+    <string name="quark_queue_full">Download queue is full. Try again later.</string>
+    <string name="quark_logout_confirm">Cancel Quark downloads and clear saved login cookies? This will not affect Baidu. Manage active devices in Quark if you need to revoke the session.</string>
+</resources>

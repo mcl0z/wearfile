@@ -1,0 +1,1 @@
+Upstream: https://github.com/PianoEthan/Orbit @137cb7f (ijkplayer-java module, libijk*.so, OrbitPlayer/IjkPlayerWrapper)  Orbit: GPL-3.0; ijkplayer (bilibili/ijkplayer): LGPL-2.1+

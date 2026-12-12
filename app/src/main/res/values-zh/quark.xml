@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cloud_title">网盘</string>
+    <string name="quark_title">夸克网盘</string>
+    <string name="quark_experimental">实验功能 · 非官方接口</string>
+    <string name="quark_privacy">实验功能，使用非官方接口。请用手机夸克扫码，登录 Cookie 仅在手表加密保存并发送给夸克。接口可能失效，仍受会员、风控和账号验证限制。</string>
+    <string name="quark_scan">请用手机夸克扫码并确认登录。</string>
+    <string name="quark_error">连接或账号验证失败，请检查网络并重试。扫码状态会自动重试；额外账号验证需在夸克完成。</string>
+    <string name="quark_download">下载中…</string>
+    <string name="quark_download_confirm">保存到本机 Download 文件夹？将使用手表网络流量，仍受夸克会员及下载限制。通知显示进度，可在此取消。</string>
+    <string name="quark_download_done">夸克文件已保存到 Download</string>
+    <string name="quark_download_failed">夸克下载失败，请检查登录、存储权限、空间及账号限制。</string>
+    <string name="quark_download_cancelled">已取消夸克下载</string>
+    <string name="quark_cancel_download">取消夸克下载</string>
+    <string name="quark_queue_full">下载队列已满，请稍后重试</string>
+    <string name="quark_logout_confirm">取消夸克下载并清除保存的登录 Cookie？不会影响百度。需要撤销会话时，请到夸克管理登录设备。</string>
+</resources>

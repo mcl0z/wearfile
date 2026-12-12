@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="baidu_title">百度网盘</string>
+    <string name="baidu_privacy">用手机扫码，在百度页面授权。软件只加密保存授权令牌，不收集密码。服务器仅中转登录，文件直连百度。</string>
+    <string name="baidu_login">扫码登录</string>
+    <string name="baidu_new_qr">重新生成二维码</string>
+    <string name="baidu_scan">用手机扫码，并在百度页面确认授权。</string>
+    <string name="baidu_qr_failed">二维码加载失败，请重新生成。</string>
+    <string name="baidu_loading">加载中…</string>
+    <string name="baidu_error">连接失败，请检查网络并重试。扫码状态会自动重试。</string>
+    <string name="baidu_login_expired">授权已过期、取消或失败，请重新登录。</string>
+    <string name="baidu_up">上一级</string>
+    <string name="baidu_refresh">刷新 / 重试</string>
+    <string name="baidu_empty">文件夹是空的</string>
+    <string name="baidu_more">加载更多</string>
+    <string name="baidu_logout">退出登录</string>
+    <string name="baidu_logout_confirm">清除保存的登录令牌？已加入系统的下载仍会继续。如需撤销授权，请到百度账号设置操作。</string>
+    <string name="baidu_download">下载</string>
+    <string name="baidu_download_confirm">保存到本机 Download 文件夹？进度可在系统下载通知查看，仍受百度账号及开放接口限制。</string>
+    <string name="baidu_download_started">已加入系统下载</string>
+    <string name="baidu_download_failed">无法开始下载，请检查登录、存储空间和百度授权。</string>
+    <string name="baidu_downloads">系统下载</string>
+    <string name="baidu_downloads_unavailable">设备没有系统下载页面，请查看下载通知或本机 Download 文件夹。</string>
+    <string name="baidu_permission">请授予存储权限后再下载</string>
+</resources>

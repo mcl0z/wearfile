@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>氢文件</title>
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--text:#1a1c1f;--sub:#6b7280;--line:#e5e9f0;--brand:#1a88e5;--danger:#e54e4e}
+@media (prefers-color-scheme:dark){:root{--bg:#0f141c;--card:#171e28;--text:#e2e8f0;--sub:#94a3b8;--line:#243042;--brand:#38bdf8;--danger:#ef4444}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:18px;margin:4px 0 14px;display:flex;align-items:center;gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+button,.btn{font:inherit;border:0;border-radius:999px;padding:8px 16px;background:var(--brand);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--brand);border:1px solid var(--line)}
+button.danger{background:transparent;color:var(--danger);padding:4px 8px}
+button.mini{background:transparent;color:var(--sub);padding:4px 8px}
+button:disabled{opacity:.5;cursor:default}
+input[type=password],input[type=text]{font:inherit;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);width:100%}
+.crumbs{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--sub)}
+.crumbs a{color:var(--brand);cursor:pointer;text-decoration:none}
+.row{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text);text-decoration:none;cursor:pointer}
+.row .meta{color:var(--sub);font-size:13px;white-space:nowrap}
+.empty,.msg{padding:28px;text-align:center;color:var(--sub)}
+.login{max-width:320px;margin:12vh auto;text-align:center}
+.login .card{padding:24px;display:grid;gap:12px}
+.err{color:var(--danger);min-height:1.4em;font-size:14px}
+#drop{position:fixed;inset:0;background:rgba(26,136,229,.18);border:3px dashed var(--brand);display:none;align-items:center;justify-content:center;font-size:20px;color:var(--brand);z-index:9}
+#up{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px;min-width:240px;display:none;box-shadow:0 6px 24px rgba(0,0,0,.2)}
+#up progress{width:100%}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="drop"></div>
+<div id="up"><div id="upText"></div><progress id="upBar" max="100" value="0"></progress></div>
+<script>
+const zh=/^zh/i.test(navigator.language);
+const T=zh?{
+ login:'输入手表上显示的访问口令',pin:'6 位口令',enter:'进入',wrong:'口令不对',locked:'尝试次数过多，请稍后再试',
+ root:'根目录',up:'上传',mkdir:'新建文件夹',name:'名称',empty:'这个文件夹是空的',readonly:'只读模式（手表上可开启写入）',
+ del:'删除',ren:'重命名',confirmDel:'确定删除 “%s”？',newName:'新名称',folderName:'文件夹名称',
+ uploading:'正在上传 %s',done:'上传完成',fail:'失败：',drop:'松开即可上传到当前文件夹',refresh:'刷新'
+}:{
+ login:'Enter the access PIN shown on your watch',pin:'6-digit PIN',enter:'Enter',wrong:'Wrong PIN',locked:'Too many attempts, try again later',
+ root:'Root',up:'Upload',mkdir:'New folder',name:'Name',empty:'This folder is empty',readonly:'Read-only mode (enable writing on the watch)',
+ del:'Delete',ren:'Rename',confirmDel:'Delete “%s”?',newName:'New name',folderName:'Folder name',
+ uploading:'Uploading %s',done:'Upload complete',fail:'Failed: ',drop:'Drop to upload to this folder',refresh:'Refresh'
+};
+const $=s=>document.querySelector(s), app=$('#app');
+let cwd='', write=false;
+const q=p=>encodeURIComponent(p);
+const size=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':n<1073741824?(n/1048576).toFixed(1)+' MB':(n/1073741824).toFixed(2)+' GB';
+const date=t=>t?new Date(t).toLocaleString([], {year:'2-digit',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
+const el=(tag,props={},...kids)=>{const e=document.createElement(tag);Object.assign(e,props);kids.flat().forEach(k=>e.append(k));return e};
+const join=(d,n)=>d?d+'/'+n:n;
+
+async function api(path,opts){
+  const r=await fetch(path,opts);
+  if(r.status===401){showLogin();throw new Error('auth')}
+  let j={};try{j=await r.json()}catch(e){}
+  if(!r.ok)throw new Error(j.error||r.statusText);
+  return j;
+}
+
+function showLogin(msg=''){
+  const input=el('input',{type:'password',inputMode:'numeric',placeholder:T.pin,autocomplete:'current-password'});
+  const err=el('div',{className:'err',textContent:msg});
+  const go=async()=>{
+    const r=await fetch('/login',{method:'POST',body:input.value});
+    if(r.ok){const j=await r.json();write=j.write;cwd='';load('')}
+    else showLogin(r.status===429?T.locked:T.wrong);
+  };
+  input.addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+  app.replaceChildren(el('main',{},el('div',{className:'login'},
+    el('h1',{textContent:"氢文件"}),
+    el('div',{className:'card'},el('div',{textContent:T.login}),input,err,el('button',{textContent:T.enter,onclick:go})))));
+  input.focus();
+}
+
+async function load(p){
+  let j;
+  try{j=await api('/api/ls?p='+q(p))}catch(e){if(e.message!=='auth')alert(e.message);return}
+  cwd=j.path;write=j.write;
+  const crumbs=el('div',{className:'crumbs'});
+  const parts=cwd?cwd.split('/'):[];
+  crumbs.append(el('a',{textContent:T.root,onclick:()=>load('')}));
+  parts.forEach((part,i)=>{crumbs.append(' / ',el('a',{textContent:part,onclick:()=>load(parts.slice(0,i+1).join('/'))}))});
+  const fileInput=el('input',{type:'file',multiple:true,hidden:true,onchange:()=>{uploadAll(fileInput.files);fileInput.value=''}});
+  const bar=el('div',{className:'bar'},crumbs,
+    el('button',{className:'ghost',textContent:T.refresh,onclick:()=>load(cwd)}),
+    write?el('button',{className:'ghost',textContent:T.mkdir,onclick:mkdir}):'',
+    write?el('button',{textContent:T.up,onclick:()=>fileInput.click()}):'',fileInput);
+  const list=el('div',{className:'card'});
+  if(cwd)list.append(el('div',{className:'row'},el('a',{className:'name',textContent:'..',onclick:()=>load(parts.slice(0,-1).join('/'))})));
+  j.items.forEach(it=>{
+    const path=join(cwd,it.n);
+    const name=it.d?el('a',{className:'name',textContent:it.n+'/',style:'font-weight:600',onclick:()=>load(path)})
+                   :el('a',{className:'name',textContent:it.n,href:'/api/dl?p='+q(path),title:it.n});
+    list.append(el('div',{className:'row'},name,
+      el('span',{className:'meta',textContent:(it.d?'':size(it.s)+'  ')+date(it.m)}),
+      write?el('button',{className:'mini',textContent:T.ren,onclick:()=>rename(path,it.n)}):'',
+      write?el('button',{className:'danger',textContent:T.del,onclick:()=>remove(path,it.n)}):''));
+  });
+  if(!j.items.length)list.append(el('div',{className:'empty',textContent:T.empty}));
+  app.replaceChildren(el('main',{},el('h1',{textContent:"氢文件"}),bar,list,
+    write?'':el('div',{className:'msg',textContent:T.readonly})));
+}
+
+async function act(path,fn){try{await fn();load(cwd)}catch(e){if(e.message!=='auth')alert(T.fail+e.message)}}
+const mkdir=()=>{const n=prompt(T.folderName);if(n)act(0,()=>api('/api/mkdir?p='+q(cwd)+'&n='+q(n),{method:'POST'}))};
+const rename=(p,old)=>{const n=prompt(T.newName,old);if(n&&n!==old)act(0,()=>api('/api/rename?p='+q(p)+'&n='+q(n),{method:'POST'}))};
+const remove=(p,n)=>{if(confirm(T.confirmDel.replace('%s',n)))act(0,()=>api('/api/rm?p='+q(p),{method:'POST'}))};
+
+function uploadOne(file,dir,onProgress){
+  return new Promise((resolve,reject)=>{
+    const x=new XMLHttpRequest();
+    x.open('POST','/api/up?p='+q(dir)+'&n='+q(file.name));
+    x.upload.onprogress=e=>e.lengthComputable&&onProgress(e.loaded/e.total);
+    x.onload=()=>{
+      if(x.status===401){showLogin();return reject(new Error('auth'))}
+      if(x.status>=200&&x.status<300)resolve();
+      else{let m=x.statusText;try{m=JSON.parse(x.responseText).error}catch(e){}reject(new Error(m))}
+    };
+    x.onerror=()=>reject(new Error('network'));
+    x.send(file);
+  });
+}
+async function uploadAll(files){
+  if(!write)return;
+  const box=$('#up'),text=$('#upText'),bar=$('#upBar'),dir=cwd;
+  box.style.display='block';
+  try{
+    for(const f of files){
+      text.textContent=T.uploading.replace('%s',f.name);bar.value=0;
+      await uploadOne(f,dir,p=>bar.value=Math.round(p*100));
+    }
+    text.textContent=T.done;bar.value=100;
+  }catch(e){if(e.message!=='auth')text.textContent=T.fail+e.message}
+  setTimeout(()=>box.style.display='none',2500);
+  load(dir);
+}
+let depth=0;const drop=$('#drop');drop.textContent=T.drop;
+addEventListener('dragenter',e=>{if(!write||!e.dataTransfer?.types?.includes('Files'))return;depth++;drop.style.display='flex'});
+addEventListener('dragleave',()=>{if(depth>0&&--depth===0)drop.style.display='none'});
+addEventListener('dragover',e=>e.preventDefault());
+addEventListener('drop',e=>{e.preventDefault();depth=0;drop.style.display='none';if(write&&e.dataTransfer.files.length)uploadAll(e.dataTransfer.files)});
+
+load('');
+</script>
+</body>
+</html>

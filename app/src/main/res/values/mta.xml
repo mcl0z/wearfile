@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mta_title">Mutual Transfer</string>
+    <string name="mta_subtitle">Xiaomi / OPPO / vivo etc.</string>
+    <string name="mta_switch">Receive Mode</string>
+    <string name="mta_off_sub">Visible to Xiaomi/OPPO/vivo Share</string>
+    <string name="mta_need_perm">Bluetooth, nearby Wi-Fi &amp; storage permissions required</string>
+    <string name="mta_start_failed">Failed to start, ensure Bluetooth is enabled</string>
+    <string name="mta_visible_card">BLE Advertising</string>
+    <string name="mta_save_dir">Saved to Download/MutualTransfer</string>
+
+    <string name="mta_peers_header">Nearby MTA Devices</string>
+    <string name="mta_peers_empty">No devices found yet</string>
+    <string name="mta_scan_start">Scan Nearby</string>
+    <string name="mta_scan_stop">Stop Scan</string>
+
+    <string name="mta_send_via">Send via MTA</string>
+    <string name="mta_send_ok">Sent successfully</string>
+    <string name="mta_send_rejected">Rejected by receiver</string>
+    <string name="mta_send_cancelled">Transfer cancelled</string>
+    <string name="mta_send_failed">Send failed: %s</string>
+
+    <string name="mta_mac_title">P2P MAC (Send only)</string>
+    <string name="mta_mac_auto">Auto detect</string>
+    <string name="mta_mac_hint">AA:BB:CC:DD:EE:FF (optional for receive)</string>
+    <string name="mta_mac_bad">Invalid MAC format</string>
+    <string name="mta_mac_note">Receiving needs no MAC setup. For sending, fill p2p0 MAC if blocked by Android.</string>
+    <string name="mta_5ghz">5GHz Wi-Fi Direct</string>
+    <string name="mta_5ghz_sub">Advertise 5GHz capability</string>
+    <string name="mta_connecting">Connecting…</string>
+    <string name="mta_enable_bt_hint">Please turn on Bluetooth first</string>
+    <string name="mta_enable_wifi_hint">Please turn on Wi-Fi first</string>
+    <string name="mta_radio_off_tip">Turn on Bluetooth and Wi-Fi to use Mutual Transfer</string>
+</resources>

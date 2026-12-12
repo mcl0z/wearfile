@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="baidu_title">Baidu Netdisk</string>
+    <string name="baidu_privacy">Scan with your phone and authorize on Baidu. This app stores encrypted access tokens, not your password. Only login traffic goes through our server; files connect directly to Baidu.</string>
+    <string name="baidu_login">Scan to sign in</string>
+    <string name="baidu_new_qr">New QR code</string>
+    <string name="baidu_scan">Scan with your phone, then approve access on Baidu.</string>
+    <string name="baidu_qr_failed">Could not load the QR code. Please generate a new one.</string>
+    <string name="baidu_loading">Loading…</string>
+    <string name="baidu_error">Connection failed. Check your network and retry. Login polling will retry automatically.</string>
+    <string name="baidu_login_expired">Authorization expired, was cancelled, or failed. Please sign in again.</string>
+    <string name="baidu_up">Parent folder</string>
+    <string name="baidu_refresh">Refresh / retry</string>
+    <string name="baidu_empty">This folder is empty.</string>
+    <string name="baidu_more">Load more</string>
+    <string name="baidu_logout">Sign out</string>
+    <string name="baidu_logout_confirm">Clear saved tokens? Existing system downloads will continue. Revoke access in Baidu account settings if needed.</string>
+    <string name="baidu_download">Download</string>
+    <string name="baidu_download_confirm">Save this file to Downloads? System download notifications show progress. Baidu account and API limits still apply.</string>
+    <string name="baidu_download_started">Added to system downloads</string>
+    <string name="baidu_download_failed">Could not start download. Check login, storage, and Baidu permissions.</string>
+    <string name="baidu_downloads">System downloads</string>
+    <string name="baidu_downloads_unavailable">No system downloads screen. Check download notifications or the local Downloads folder.</string>
+    <string name="baidu_permission">Storage permission is required to download.</string>
+</resources>

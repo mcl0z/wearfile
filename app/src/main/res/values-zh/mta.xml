@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mta_title">互传联盟</string>
+    <string name="mta_subtitle">小米 / OPPO / vivo 等</string>
+    <string name="mta_switch">开启接收</string>
+    <string name="mta_off_sub">打开后国产手机系统互传可见本机</string>
+    <string name="mta_need_perm">需要蓝牙、附近设备与存储权限</string>
+    <string name="mta_start_failed">启动失败，请确认蓝牙已打开</string>
+    <string name="mta_visible_card">互传广播中</string>
+    <string name="mta_save_dir">接收保存至 Download/MutualTransfer</string>
+
+    <string name="mta_peers_header">附近互传设备</string>
+    <string name="mta_peers_empty">暂未扫描到设备</string>
+    <string name="mta_scan_start">扫描附近设备</string>
+    <string name="mta_scan_stop">停止扫描</string>
+
+    <string name="mta_send_via">互传联盟发送</string>
+    <string name="mta_send_ok">互传发送完成</string>
+    <string name="mta_send_rejected">对方拒绝了接收</string>
+    <string name="mta_send_cancelled">已取消互传</string>
+    <string name="mta_send_failed">发送失败：%s</string>
+
+    <string name="mta_mac_title">P2P MAC（仅发送用）</string>
+    <string name="mta_mac_auto">自动探测</string>
+    <string name="mta_mac_hint">AA:BB:CC:DD:EE:FF（接收无需填写）</string>
+    <string name="mta_mac_bad">MAC 格式不正确</string>
+    <string name="mta_mac_note">接收文件免配置；向国产手机发送如握手失败，可用 adb shell ip addr show p2p0 查看并填入 MAC。</string>
+    <string name="mta_5ghz">5GHz 高速通道</string>
+    <string name="mta_5ghz_sub">向对端声明支持 5GHz Wi-Fi 直连</string>
+    <string name="mta_connecting">连接中…</string>
+    <string name="mta_enable_bt_hint">请先开启蓝牙</string>
+    <string name="mta_enable_wifi_hint">请先开启 Wi-Fi</string>
+    <string name="mta_radio_off_tip">请先开启蓝牙和 Wi-Fi 以使用互传</string>
+</resources>
